@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c3a">
+  <title>AI-Nanoemulsion · Intelligent Formulation Screening</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/reference-layout.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#forward" aria-label="AI-Nanoemulsion home">
+        <span class="brand-glyph" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none"><path d="M22 5C18 12 9 19 9 28a13 13 0 0 0 26 0C35 19 26 12 22 5Z" fill="currentColor" opacity=".14"/><path d="M22 5C18 12 9 19 9 28a13 13 0 0 0 26 0C35 19 26 12 22 5Z" stroke="currentColor" stroke-width="2"/><circle cx="21" cy="26" r="6" fill="currentColor"/><circle cx="31" cy="16" r="2.6" fill="#d49a62"/><circle cx="8" cy="15" r="2.1" fill="#d49a62"/></svg>
+        </span>
+        <span class="brand-name"><strong>AI-Nanoemulsion</strong><small>Formulation intelligence</small></span>
+      </a>
+      <nav class="main-nav" role="tablist" aria-label="Platform sections">
+        <button class="nav-tab active" id="tab-forward" role="tab" aria-selected="true" aria-controls="forward" data-view="forward"><span>01</span> Forward Prediction</button>
+        <button class="nav-tab" id="tab-inverse" role="tab" aria-selected="false" aria-controls="inverse" data-view="inverse"><span>02</span> Inverse Formulation Design</button>
+        <button class="nav-tab" id="tab-assistant" role="tab" aria-selected="false" aria-controls="assistant" data-view="assistant"><span>03</span> Natural Language Assistant</button>
+      </nav>
+      <div class="header-state"><span class="state-dot"></span> Public release · Local session</div>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="screen active" id="forward" role="tabpanel" aria-labelledby="tab-forward">
+      <div class="page-heading"><h1>Forward Prediction</h1><p>Enter formulation parameters to retrieve model estimates for the supported grid.</p></div>
+
+      <div class="forward-grid">
+        <section class="surface input-surface" aria-labelledby="formulation-title">
+          <div class="surface-head"><h2 id="formulation-title">Input Parameters</h2></div>
+          <form id="forward-form">
+            <div class="field-group-label"><span>01</span><strong>Material system</strong><small>Choose one material per phase</small></div>
+            <div class="material-grid">
+              <label class="material-field"><span class="material-symbol oil-symbol">O</span><span class="field-copy"><strong>Oil phase</strong><small>Dispersed phase</small></span><select name="Oil_Phase" aria-label="Oil phase" required></select></label>
+              <label class="material-field"><span class="material-symbol surf-symbol">S</span><span class="field-copy"><strong>Surfactant</strong><small>Primary emulsifier</small></span><select name="Surfactant" aria-label="Surfactant" required></select></label>
+              <label class="material-field"><span class="material-symbol cosurf-symbol">C</span><span class="field-copy"><strong>Cosurfactant</strong><small>Interfacial partner</small></span><select name="Cosurfactant" aria-label="Cosurfactant" required></select></label>
+            </div>
+            <div class="field-group-label second-label"><span>02</span><strong>Processing window</strong><small>Choose from the supported levels</small></div>
+            <div class="factor-grid">
+              <label class="select-field"><span><strong>K<sub>m</sub></strong><small>Surfactant : cosurfactant</small></span><select name="Km" aria-label="Surfactant to cosurfactant ratio" required></select></label>
+              <label class="select-field"><span><strong>S<sub>mix</sub></strong><small>Oil : mixed emulsifier</small></span><select name="Smix" aria-label="Oil to mixed emulsifier ratio" required></select></label>
+              <label class="select-field"><span><strong>Acoustic resonance</strong><small>Run time, minutes</small></span><select name="Time_min" aria-label="Acoustic resonance time" required></select></label>
+            </div>
+            <div class="form-actions"><button class="primary-button" type="submit">Run Prediction</button><button class="secondary-button" type="reset">Clear</button></div>
+          </form>
+        </section>
+      </div>
+
+      <section class="result-section" id="forward-results" aria-live="polite" hidden>
+        <div class="surface output-panel"><div class="section-heading"><h2>Predicted Outputs</h2></div><div class="readout-grid" id="forward-readouts"></div></div>
+        <div class="surface explain-panel"><div class="section-heading"><h2>Explainable Analysis</h2><span class="explain-info" title="Conditional Shapley attribution across the six input fields, using the released estimates as the background.">ⓘ</span></div><div class="explain-chart"><div class="explain-chart-head"><strong>Input Contributions to Droplet Size</strong><div class="explain-legend"><span><i class="increase-key"></i> Increases prediction</span><span><i class="decrease-key"></i> Decreases prediction</span></div></div><p>Conditional Shapley values on the log1p size scale</p><svg id="force-plot" viewBox="0 0 1000 210" role="img" aria-label="Droplet size contributions"></svg><div id="force-feature-list" class="force-feature-list"></div></div><div class="explain-foot"><span id="explain-method"></span></div></div>
+      </section>
+      <div class="inline-alert" id="forward-error" role="alert" hidden></div>
+    </section>
+
+    <section class="screen" id="inverse" role="tabpanel" aria-labelledby="tab-inverse" hidden>
+      <div class="page-heading"><h1>Inverse Formulation Design</h1><p>Set target properties to screen the supported grid using model estimates.</p></div>
+      <section class="surface inverse-form-surface" aria-labelledby="inverse-form-title">
+        <div class="surface-head"><h2 id="inverse-form-title">Target Nanoemulsion Properties</h2></div>
+        <form id="inverse-form">
+          <div class="target-grid">
+            <label class="target-entry"><span>Target droplet size (nm)</span><small>0–1000 nm · predicted size at or below</small><input name="size_max_nm" type="number" min="0" max="1000" step="any" placeholder="e.g. 40"></label>
+            <label class="target-entry"><span>Target PDI</span><small>0–0.5 · predicted PDI at or below</small><input name="pdi_max" type="number" min="0" max="0.5" step="any" placeholder="e.g. 0.20"></label>
+            <label class="target-entry"><span>Target zeta potential (mV)</span><small>−30–0 mV · predicted value at or below</small><input name="zeta_max_mv" type="number" min="-30" max="0" step="any" placeholder="e.g. -10"></label>
+          </div>
+          <div class="filter-header"><div><strong>Additional Constraints and Options</strong><span>Leave a field on “Any” to search all available levels.</span></div></div>
+          <div class="filter-grid">
+            <label>Oil phase<select name="Oil_Phase" data-any="true"></select></label>
+            <label>Surfactant<select name="Surfactant" data-any="true"></select></label>
+            <label>Cosurfactant<select name="Cosurfactant" data-any="true"></select></label>
+            <label><span>K<sub>m</sub></span><select name="Km" data-any="true"></select></label>
+            <label><span>S<sub>mix</sub></span><select name="Smix" data-any="true"></select></label>
+            <label>Acoustic resonance time<select name="Time_min" data-any="true"></select></label>
+          </div>
+          <div class="form-actions"><button class="primary-button" type="submit">Generate Formulations</button><button class="secondary-button" type="reset">Reset Targets</button></div>
+        </form>
+      </section>
+      <section id="inverse-results" class="result-section" aria-live="polite" hidden>
+        <div class="surface recommendation-panel"><div class="section-heading"><h2 id="recommendation-title">Recommended Formulation</h2><button class="text-button" id="download-results" type="button">Download JSON ↓</button></div><div class="result-summary" id="inverse-summary"></div><div class="candidate-layout"><div class="candidate-hero" id="inverse-best"></div></div></div>
+        <div class="surface candidate-table-wrap"><h2 class="table-heading">Top Candidate Formulations</h2><table class="candidate-table"><thead><tr><th>Rank</th><th>Material system</th><th>Process</th><th>Size</th><th>PDI</th><th>Zeta</th></tr></thead><tbody id="inverse-table-body"></tbody></table></div>
+        <div class="result-notes"><div><h2>Screening Priority</h2><div class="priority-row"><span>Droplet size</span><i style="--fill:50%;--tone:#0a8177"></i><strong>50%</strong></div><div class="priority-row"><span>PDI</span><i style="--fill:30%;--tone:#c48750"></i><strong>30%</strong></div><div class="priority-row"><span>|Zeta potential|</span><i style="--fill:20%;--tone:#a06e87"></i><strong>20%</strong></div><p>Normalized ranking index, not a probability.</p></div><div><h2>Design Notes</h2><p class="result-footnote" id="inverse-footnote"></p></div></div>
+      </section>
+      <div class="inline-alert" id="inverse-error" role="alert" hidden></div>
+    </section>
+
+    <section class="screen" id="assistant" role="tabpanel" aria-labelledby="tab-assistant" hidden>
+      <div class="page-heading"><h1>Natural Language Assistant</h1><p>Ask about nanoemulsion formulations, predictions, and design in plain English.</p></div>
+      <div class="assistant-layout">
+        <section class="surface chat-surface" aria-label="Assistant conversation">
+          <div class="chat-head"><div><span class="assistant-avatar">AI</span><div><strong>Research assistant</strong><small id="glm-status">Checking assistant configuration…</small></div></div><span class="live-chip"><span></span> Local session</span></div>
+          <div class="chat-messages" id="chat-messages" aria-live="polite"><div class="message assistant-message"><span class="message-avatar">AI</span><div class="message-content"><p>Hello. I can turn a numerical design request into a screened formulation list, or answer general questions when GLM is configured. What would you like to explore?</p></div></div></div>
+          <form class="chat-form" id="chat-form"><label class="visually-hidden" for="chat-input">Message to research assistant</label><input id="chat-input" maxlength="2000" autocomplete="off" placeholder="Ask about a formulation or enter target limits…" required><button type="submit" aria-label="Send message">↗</button></form>
+        </section>
+        <aside class="surface prompt-surface"><h2>Suggested Questions</h2><div class="prompt-list"><button type="button" class="prompt-chip" data-prompt="Find formulations with droplet size below 40 nm and PDI below 0.20.">Find size below 40 nm and PDI below 0.20 <b>›</b></button><button type="button" class="prompt-chip" data-prompt="Recommend the smallest droplets using RH-40.">Recommend small droplets with RH-40 <b>›</b></button><button type="button" class="prompt-chip" data-prompt="Find formulations with absolute zeta potential above 12 mV.">Find |zeta| above 12 mV <b>›</b></button><button type="button" class="prompt-chip" data-prompt="Recommend a formulation with Triacetin and 30 minutes of acoustic resonance.">Screen Triacetin at 30 min resonance <b>›</b></button><button type="button" class="prompt-chip" data-prompt="What do Km and Smix mean in this study?">What do Km and Smix mean? <b>›</b></button><button type="button" class="prompt-chip" data-prompt="How is the inverse formulation ranking calculated?">How is the inverse ranking calculated? <b>›</b></button><button type="button" class="prompt-chip" data-prompt="How does acoustic resonance time affect droplet size in this study?">How does resonance time affect size? <b>›</b></button><button type="button" class="prompt-chip" data-prompt="Compare the available surfactants for nanoemulsion design.">Compare the available surfactants <b>›</b></button></div></aside>
+      </div>
+      <div class="inline-alert" id="assistant-error" role="alert" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div><strong>AI-Nanoemulsion</strong><span>Intelligent screening for a fixed nanoemulsion design space</span></div><p>Public release · Estimates for the supported grid</p></footer>
+</body>
+</html>
