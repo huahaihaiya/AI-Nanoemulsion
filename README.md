@@ -218,7 +218,6 @@ AI-Nanoemulsion is intended to support scientific research and data-driven formu
 
 The predictive and screening capabilities of the platform remain subject to several limitations:
 
-- The current release is restricted to supported materials and formulation combinations.
 - Predictive performance depends on the quantity, quality, and coverage of the experimental data.
 - Predictions for experimentally unexplored formulation conditions should be interpreted with caution.
 - Feature contribution analyses describe predictive associations rather than causal relationships.
